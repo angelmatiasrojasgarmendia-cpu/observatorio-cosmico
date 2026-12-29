@@ -1,0 +1,29 @@
+
+# 🌌 OBSERVATORIO CÓSMICO
+
+Portal de astronomía, noticias y exploración espacial.
+
+## Contenido
+
+- Noticias astronómicas.
+- Descubrimientos científicos.
+- Exploración espacial.
+- Enlaces a nuestras redes.
+
+## Tecnologías
+
+- HTML
+- CSS
+- JavaScript
+- Node.js
+- Express
+- OpenAI API
+
+## Configuración
+
+El servidor necesita estas variables privadas:
+
+- `ADMIN_TOKEN`
+- `OPENAI_API_KEY`
+
+Nunca publiques estas claves en GitHub.
