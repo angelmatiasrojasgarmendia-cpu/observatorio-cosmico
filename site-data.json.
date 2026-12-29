@@ -1,0 +1,23 @@
+
+{
+  "brand": "OBSERVATORIO CÓSMICO",
+  "title": "Explora el universo conmigo",
+  "tagline": "¡Hola, Astros! Bienvenidos a nuestro espacio de astronomía.",
+  "news": {
+    "date": "",
+    "status": "Próximamente",
+    "title": "Noticias astronómicas",
+    "body": "Aquí encontrarás noticias, descubrimientos y novedades del universo.",
+    "sources": []
+  },
+  "links": [
+    {
+      "name": "YouTube",
+      "url": "https://youtube.com/@matiasrojas13roblox"
+    },
+    {
+      "name": "Canal de WhatsApp",
+      "url": "https://whatsapp.com/channel/0029Vb9Xr2fDOQIYrpI9al2K"
+    }
+  ]
+}
