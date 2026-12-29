@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d1d">
+<meta name="description" content="Noticias, descubrimientos y exploración del universo. Observatorio Cósmico.">
+<title>Observatorio Cósmico | Explora el universo</title>
+<style>
+:root{color-scheme:dark;--bg:#080d1d;--panel:#111a31;--panel2:#16213d;--text:#edf3ff;--muted:#a5b2ce;--line:#263656;--blue:#83b7ff;--cyan:#72e0df;--gold:#ffd782;--danger:#ff9c9c;--shadow:0 18px 55px #0005}
+:root[data-theme="light"]{color-scheme:light;--bg:#f3f6fc;--panel:#fff;--panel2:#edf2fb;--text:#15213a;--muted:#596985;--line:#d8e1ef;--blue:#245fba;--cyan:#087f83;--gold:#986300;--danger:#b42318;--shadow:0 16px 40px #21385c16}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#1d3765 0,transparent 50%),var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--blue)}button,input,textarea{font:inherit}.shell{max-width:980px;margin:auto;padding:28px 20px 64px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:800;letter-spacing:.04em}.brand-mark{display:grid;place-items:center;width:42px;height:42px;border:1px solid #6fa9ef66;border-radius:14px;background:linear-gradient(145deg,#1d3d69,#111a31);font-size:22px}
+.actions{display:flex;gap:8px}.icon-btn,.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;padding:9px 13px;cursor:pointer}.btn.primary{background:linear-gradient(110deg,#326bb6,#267d91);border:0;color:white;font-weight:700}.btn:disabled{opacity:.55;cursor:wait}
+.hero{padding:62px 0 38px;text-align:center}.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:.76rem}.hero h1{font-size:clamp(2.2rem,7vw,4.5rem);line-height:1.05;letter-spacing:-.045em;margin:14px 0}.hero p{max-width:620px;margin:0 auto;color:var(--muted);font-size:1.08rem}
+.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow);min-width:0}.card h2{font-size:1.03rem;margin:0 0 14px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.news-date{font-size:.83rem;color:var(--muted)}.news-title{font-size:1.65rem;line-height:1.2;margin:8px 0 12px}.news-body{white-space:pre-wrap;color:var(--muted)}.status{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:.78rem;margin:4px 0 10px}.dot{width:7px;height:7px;border-radius:50%;background:var(--gold)}.sources{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}.sources h3{font-size:.88rem;margin:0 0 8px}.sources a{display:block;font-size:.88rem;overflow-wrap:anywhere;margin:6px 0}
+.links{display:grid;gap:10px}.link{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid var(--line);border-radius:13px;text-decoration:none;color:var(--text);background:#ffffff05}.link:hover{border-color:var(--blue)}.emoji{font-size:1.35rem}.muted{color:var(--muted)}.wide{grid-column:1/-1}.section-title{margin:30px 0 12px;font-size:1.05rem}.premium-note{border-left:3px solid var(--gold);padding:8px 12px;color:var(--muted);background:#ffd7820c;border-radius:0 10px 10px 0}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:34px 0 0}
+.admin{margin-top:34px;border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:18px}.admin summary{cursor:pointer;font-weight:750}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:.86rem;color:var(--muted);font-weight:650}.field input,.field textarea{width:100%;padding:11px 12px;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:var(--text)}.field textarea{min-height:100px;resize:vertical}.admin-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.help{font-size:.8rem;color:var(--muted)}.notice{padding:11px 13px;border:1px solid var(--line);border-radius:11px;margin:12px 0;color:var(--muted);font-size:.88rem}.notice.error{border-color:#b94b4b;color:var(--danger)}.notice.ok{border-color:#268a79;color:var(--cyan)}.hidden{display:none!important}
+@media(max-width:720px){.shell{padding:18px 14px 48px}.hero{padding:48px 0 28px}.grid{grid-template-columns:1fr}.admin-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.card{padding:18px}.topbar{align-items:flex-start}.brand{font-size:.9rem}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">✦</span><span id="brandName">OBSERVATORIO CÓSMICO</span></a>
+    <div class="actions"><button class="icon-btn" id="themeBtn" type="button" aria-label="Cambiar tema">☼</button></div>
+  </nav>
+
+  <header class="hero">
+    <div class="eyebrow">Astronomía · Ciencia · Exploración</div>
+    <h1 id="siteTitle">Explora el universo</h1>
+    <p id="tagline">Noticias y descubrimientos del cosmos, explicados de forma clara para todos los Astros.</p>
+  </header>
+
+  <main class="grid">
+    <article class="card">
+      <h2>Noticia destacada</h2>
+      <div class="news-date" id="newsDate">Cargando noticia…</div>
+      <div class="status"><span class="dot"></span><span id="newsStatus">Pendiente de revisión</span></div>
+      <h3 class="news-title" id="newsTitle">Conectando con el observatorio</h3>
+      <div class="news-body" id="newsBody">La noticia del día aparecerá aquí.</div>
+      <div class="sources" id="sourceBox"><h3>Fuentes consultadas</h3><p class="muted">Aún no hay fuentes publicadas.</p></div>
+    </article>
+    <aside class="card">
+      <h2>Conecta con el observatorio</h2>
+      <div class="links" id="linksList"></div>
+      <p class="help">Sigue las publicaciones y forma parte de la comunidad de Astros. 💜</p>
+    </aside>
+    <section class="card wide">
+      <h2>Contenido especial</h2>
+      <p class="premium-note">La sección premium está en preparación. El acceso protegido se activará cuando se configure autenticación segura en el servidor; no usaremos contraseñas visibles dentro del HTML.</p>
+    </section>
+  </main>
+
+  <details class="admin" id="adminPanel">
+    <summary>⚙️ Panel de administración · Editar la página</summary>
+    <div id="adminLogin">
+      <p class="muted">Introduce el token de administración configurado en el servidor. No compartas este token.</p>
+      <div class="field"><label for="adminToken">Token de administrador</label><input id="adminToken" type="password" autocomplete="current-password" placeholder="Token del servidor"></div>
+      <div class="admin-actions"><button class="btn primary" id="loginBtn">Conectar panel</button></div>
+    </div>
+    <div id="adminEditor" class="hidden">
+      <div class="notice">Los cambios se guardan en el servidor y se muestran a todas las personas que visiten la página.</div>
+      <div class="admin-grid">
+        <div class="field"><label for="editBrand">Nombre del encabezado</label><input id="editBrand"></div>
+        <div class="field"><label for="editTitle">Título principal</label><input id="editTitle"></div>
+        <div class="field full"><label for="editTagline">Descripción</label><input id="editTagline"></div>
+        <div class="field full"><label for="editLinks">Enlaces (uno por línea: emoji | nombre | URL)</label><textarea id="editLinks" spellcheck="false"></textarea></div>
+        <div class="field"><label for="editNewsDate">Fecha de la noticia</label><input id="editNewsDate"></div>
+        <div class="field"><label for="editNewsStatus">Estado</label><input id="editNewsStatus" placeholder="Confirmado / Candidato / En revisión"></div>
+        <div class="field full"><label for="editNewsTitle">Título de la noticia</label><input id="editNewsTitle"></div>
+        <div class="field full"><label for="editNewsBody">Resumen de la noticia</label><textarea id="editNewsBody"></textarea></div>
+        <div class="field full"><label for="editSources">Fuentes (una por línea: título | URL)</label><textarea id="editSources" spellcheck="false"></textarea></div>
+      </div>
+      <div class="admin-actions">
+        <button class="btn primary" id="saveBtn">Guardar cambios</button>
+        <button class="btn" id="aiBtn">✨ Buscar noticia con IA</button>
+        <button class="btn" id="logoutBtn">Desconectar</button>
+      </div>
+      <p class="help">La IA prepara un borrador y sus fuentes. Nada se publica hasta que revises y pulses «Guardar cambios».</p>
+      <div id="adminMessage" aria-live="polite"></div>
+      <div id="draftBox" class="notice hidden"></div>
+    </div>
+  </details>
+  <footer>Hecho para la comunidad de Astros · Observatorio Cósmico</footer>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+let token = "";
+let data = null;
+
+function safeUrl(value){
+  try { const u = new URL(value); return u.protocol === "https:" ? u.href : ""; } catch { return ""; }
+}
+function render(d){
+  data = d;
+  $("brandName").textContent = d.brand || "OBSERVATORIO CÓSMICO";
+  $("siteTitle").textContent = d.title || "Explora el universo";
+  $("tagline").textContent = d.tagline || "";
+  const n = d.news || {};
+  $("newsDate").textContent = n.date || "Fecha no indicada";
+  $("newsTitle").textContent = n.title || "Aún no hay noticia publicada";
+  $("newsBody").textContent = n.body || "Pronto habrá una noticia aquí.";
+  $("newsStatus").textContent = n.status || "Sin verificar";
+  const src = $("sourceBox"); src.replaceChildren();
+  const h = document.createElement("h3"); h.textContent = "Fuentes consultadas"; src.append(h);
+  if(Array.isArray(n.sources) && n.sources.length){
+    n.sources.forEach(s=>{ const a=document.createElement("a"); a.href=s.url; a.target="_blank"; a.rel="noopener noreferrer"; a.textContent=s.title || s.url; src.append(a); });
+  } else { const p=document.createElement("p"); p.className="muted"; p.textContent="No se han añadido fuentes."; src.append(p); }
+  const list = $("linksList"); list.replaceChildren();
+  (d.links || []).forEach(l=>{
+    const url=safeUrl(l.url); if(!url) return;
+    const a=document.createElement("a"); a.className="link"; a.href=url; a.target="_blank"; a.rel="noopener noreferrer";
+    const em=document.createElement("span"); em.className="emoji"; em.textContent=l.emoji || "🔗";
+    const label=document.createElement("span"); label.textContent=l.label || "Abrir enlace";
+    a.append(em,label); list.append(a);
+  });
+}
+function message(text,kind=""){ $("adminMessage").innerHTML=""; const p=document.createElement("div"); p.className="notice "+kind; p.textContent=text; $("adminMessage").append(p); }
+async function api(path, options={}){
+  const res=await fetch(path,{...options,headers:{"Content-Type":"application/json","Authorization":"Bearer "+token,...(options.headers||{})}});
+  const payload=await res.json().catch(()=>({error:"Respuesta no válida del servidor"}));
+  if(!res.ok) throw new Error(payload.error || "Error del servidor");
+  return payload;
+}
+async function loadPublic(){
+  try { const r=await fetch("/api/site"); if(!r.ok) throw new Error(); render(await r.json()); }
+  catch { $("newsTitle").textContent="El servidor todavía no está conectado"; $("newsBody").textContent="Abre el proyecto mediante el servidor incluido. No funciona correctamente al abrir el HTML directamente como archivo."; }
+}
+function fillEditor(d){
+  $("editBrand").value=d.brand||""; $("editTitle").value=d.title||""; $("editTagline").value=d.tagline||"";
+  $("editLinks").value=(d.links||[]).map(x=>`${x.emoji||"🔗"} | ${x.label||""} | ${x.url||""}`).join("\n");
+  const n=d.news||{}; $("editNewsDate").value=n.date||""; $("editNewsStatus").value=n.status||"En revisión";
+  $("editNewsTitle").value=n.title||""; $("editNewsBody").value=n.body||"";
+  $("editSources").value=(n.sources||[]).map(x=>`${x.title||x.url} | ${x.url}`).join("\n");
+}
+function parseLines(text, count){
+  return text.split("\n").map(x=>x.trim()).filter(Boolean).map(line=>{
+    const parts=line.split("|").map(x=>x.trim());
+    if(parts.length<count) throw new Error("Revisa esta línea: "+line);
+    return parts;
+  });
+}
+$("loginBtn").onclick=async()=>{
+  token=$("adminToken").value.trim(); if(!token){message("Escribe el token de administración.","error");return;}
+  try{const d=await api("/api/admin/site"); fillEditor(d); $("adminLogin").classList.add("hidden"); $("adminEditor").classList.remove("hidden"); message("Panel conectado correctamente.","ok");}
+  catch(e){token="";message(e.message,"error");}
+};
+$("saveBtn").onclick=async()=>{
+  try{
+    const links=parseLines($("editLinks").value,3).map(p=>({emoji:p[0],label:p[1],url:p[2]}));
+    const sources=parseLines($("editSources").value,2).map(p=>({title:p[0],url:p[1]}));
+    const updated={brand:$("editBrand").value.trim(),title:$("editTitle").value.trim(),tagline:$("editTagline").value.trim(),links,
+      news:{date:$("editNewsDate").value.trim(),status:$("editNewsStatus").value.trim(),title:$("editNewsTitle").value.trim(),body:$("editNewsBody").value.trim(),sources}};
+    const result=await api("/api/admin/site",{method:"PUT",body:JSON.stringify(updated)}); render(result); message("¡Cambios guardados y publicados!","ok");
+  }catch(e){message(e.message,"error");}
+};
+$("aiBtn").onclick=async()=>{
+  const b=$("aiBtn"); b.disabled=true; b.textContent="Buscando y verificando…"; $("draftBox").classList.add("hidden");
+  try{
+    const draft=await api("/api/admin/news-draft",{method:"POST",body:JSON.stringify({topic:"noticias recientes de astronomía y exploración espacial"})});
+    $("editNewsDate").value=draft.date||new Date().toLocaleDateString("es-CR");
+    $("editNewsStatus").value=draft.status||"Pendiente de revisión";
+    $("editNewsTitle").value=draft.title||"";
+    $("editNewsBody").value=draft.body||"";
+    $("editSources").value=(draft.sources||[]).map(s=>`${s.title} | ${s.url}`).join("\n");
+    $("draftBox").classList.remove("hidden"); $("draftBox").textContent="Borrador recibido. Revisa el texto y abre las fuentes antes de publicarlo. La IA no garantiza que una afirmación sea verdadera.";
+    message("Borrador creado. Todavía NO está publicado.","ok");
+  }catch(e){message(e.message,"error");}
+  finally{b.disabled=false;b.textContent="✨ Buscar noticia con IA";}
+};
+$("logoutBtn").onclick=()=>{token="";$("adminToken").value="";$("adminEditor").classList.add("hidden");$("adminLogin").classList.remove("hidden");message("Panel desconectado.");};
+$("themeBtn").onclick=()=>{const root=document.documentElement;root.dataset.theme=root.dataset.theme==="light"?"dark":"light";};
+loadPublic();
+</script>
+</body>
+</html>
