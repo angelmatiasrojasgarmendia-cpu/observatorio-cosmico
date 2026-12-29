@@ -1,0 +1,71 @@
+
+const express = require("express");
+const fs = require("fs");
+const path = require("path");
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+const DATA_FILE = path.join(__dirname, "site-data.json");
+
+app.use(express.json());
+app.use(express.static(__dirname));
+
+function readData() {
+  return JSON.parse(fs.readFileSync(DATA_FILE, "utf8"));
+}
+
+function saveData(data) {
+  fs.writeFileSync(DATA_FILE, JSON.stringify(data, null, 2));
+}
+
+function requireAdmin(req, res, next) {
+  const token = req.headers.authorization || "";
+  if (!process.env.ADMIN_TOKEN ||
+      token !== `Bearer ${process.env.ADMIN_TOKEN}`) {
+    return res.status(401).json({ error: "No autorizado" });
+  }
+  next();
+}
+
+app.get("/api/content", (req, res) => {
+  try {
+    res.json(readData());
+  } catch {
+    res.status(500).json({ error: "No se pudo leer el contenido" });
+  }
+});
+
+app.put("/api/content", requireAdmin, (req, res) => {
+  try {
+    saveData(req.body);
+    res.json({ ok: true });
+  } catch {
+    res.status(500).json({ error: "No se pudo guardar" });
+  }
+});
+
+app.post("/api/news-draft", requireAdmin, async (req, res) => {
+  if (!process.env.OPENAI_API_KEY) {
+    return res.status(503).json({ error: "Falta configurar la API de IA" });
+  }
+
+  try {
+    const OpenAI = require("openai");
+    const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+
+    const response = await client.responses.create({
+      model: "gpt-5",
+      tools: [{ type: "web_search_preview" }],
+      input: "Investiga noticias astronómicas recientes. Redacta un borrador breve en español, incluye fechas y enlaces a fuentes fiables. Si no puedes verificar un dato, indícalo claramente. No inventes noticias."
+    });
+
+    res.json({ draft: response.output_text || "No se generó un borrador." });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "No se pudo generar la noticia." });
+  }
+});
+
+app.listen(PORT, () => {
+  console.log(`Servidor activo en puerto ${PORT}`);
+});
